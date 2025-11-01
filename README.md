@@ -26,8 +26,7 @@ In open sourcing this application, I have removed the following:
 - Stripe Integration
 - Subscription system
 
-If you wish to host this application and charge for it, you will have to
-implement your own mechanism for managing Subscriptions and payment processing.
+If you wish to host this application and charge for it, 🖕😠🖕
 
 ## Slack App Development
 
