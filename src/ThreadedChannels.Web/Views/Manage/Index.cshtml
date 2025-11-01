@@ -1,0 +1,119 @@
+@await Html.PartialAsync("~/Views/Shared/_Header.cshtml")
+<main role="main" class="container-fluid">
+    <div class="container">
+        <div class="text-center m-5">
+            <h4>Manage Subscription for @ViewData["OrganizationName"]</h4>
+            <p>
+                Currently, your Team uses the @ViewData["SubscriptionLevelName"] plan.
+                @if (ViewData["ManagingUserEmail"] != null)
+                {
+                    <p>Your Team's Subscription is managed by @ViewData["ManagingUserEmail"]. Contact them to make changes.</p>
+                }
+            </p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm">
+                    <div class="card-header py-3">
+                        <h4 class="my-0 fw-normal">Free</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title">$0<small
+                                class="text-body-secondary fw-light">/mo</small>
+                        </h1>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li>20 threads per month</li>
+                            <li>2 Channels</li>
+                            <li>Unlimited Users</li>
+                        </ul>
+                        @if (ViewData["ManagingUserEmail"] == null)
+                        {
+                            @if ((ViewData["SubscriptionLevel"] as int?) == 0)
+                            {
+                                <button class="btn btn-lg disabled" type="button">Current Plan</button>
+                            }
+                            else if ((ViewData["SubscriptionLevel"] as int?) > 0)
+                            {
+                                <a href="/manage/change-plan/0">
+                                    <button class="btn btn-lg btn-primary" type="button">Downgrade</button>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm">
+                    <div class="card-header py-3">
+                        <h4 class="my-0 fw-normal">Community</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title">$15<small
+                                class="text-body-secondary fw-light">/mo</small>
+                        </h1>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li>100 threads per month</li>
+                            <li>5 Channels</li>
+                            <li>Unlimited Users</li>
+                        </ul>
+                        @if (ViewData["ManagingUserEmail"] == null)
+                        {
+                            @if ((ViewData["SubscriptionLevel"] as int?) == 1)
+                            {
+                                <button class="btn btn-lg disabled" type="button">Current Plan</button>
+                            }
+                            else if ((ViewData["SubscriptionLevel"] as int?) > 1)
+                            {
+                                <a href="/manage/change-plan/1">
+                                    <button class="btn btn-lg btn-primary" type="button">Downgrade</button>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/manage/change-plan/1">
+                                    <button class="btn btn-lg btn-primary" type="button">Upgrade</button>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                    <div class="card-header py-3 text-bg-primary border-primary">
+                        <h4 class="my-0 fw-normal">Pro</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title">$30<small
+                                class="text-body-secondary fw-light">/mo</small>
+                        </h1>
+                        <ul class="list-unstyled mt-3 mb-4">
+                            <li>500 threads per month</li>
+                            <li>25 Channels</li>
+                            <li>Unlimited Users</li>
+                        </ul>
+                        @if (ViewData["ManagingUserEmail"] == null)
+                        {
+                            @if ((ViewData["SubscriptionLevel"] as int?) == 2)
+                            {
+                                <button class="btn btn-lg disabled" type="button">Current Plan</button>
+                            }
+                            else if ((ViewData["SubscriptionLevel"] as int?) > 2)
+                            {
+                                <a href="/manage/change-plan/2">
+                                    <button class="btn btn-lg btn-primary" type="button">Downgrade</button>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/manage/change-plan/2">
+                                    <button class="btn btn-lg btn-primary" type="button">Upgrade</button>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
